@@ -116,10 +116,19 @@
         <!-- Import map -->
         <script src="src/import-map.json" type="systemjs-importmap" charset="utf-8"></script>
 
+        <!-- 游戏启动前预置"宽屏/屏幕适配"模组；失败也不阻塞主程序。详见 auto-widescreen.js -->
+        <script src="auto-widescreen.js" charset="utf-8"></script>
         <script>
-            System.import('./index.js').catch(function (err) {
-                console.error(err)
-            })
+            var startGame = function () {
+                System.import('./index.js').catch(function (err) {
+                    console.error(err)
+                })
+            }
+            if (window.__pvzAutoWidescreen) {
+                window.__pvzAutoWidescreen.then(startGame, startGame)
+            } else {
+                startGame()
+            }
         </script>
     </body>
 </html>
